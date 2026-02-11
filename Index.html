@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pencemaran Lingkungan - Ancaman Nyata Bagi Kehidupan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-deep-green: #1a4d2e;
+            --color-forest: #2d6a4f;
+            --color-sage: #52b788;
+            --color-mint: #95d5b2;
+            --color-cream: #f8f9fa;
+            --color-earth: #8b4513;
+            --color-danger: #d32f2f;
+            --color-warning: #ff9800;
+            --color-water: #1976d2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: var(--color-cream);
+            color: #2c3e50;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 20%, rgba(29, 77, 46, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(82, 183, 136, 0.05) 0%, transparent 50%);
+            z-index: -1;
+            animation: breathe 15s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(26, 77, 46, 0.98);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 1.2rem 2rem;
+            z-index: 100;
+            animation: slideDown 0.7s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--color-mint);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: '';
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-cream);
+            font-size: 0.95rem;
+            font-weight: 600;
+            position: relative;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--color-sage);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-sage);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            max-width: 1000px;
+            margin: 5rem auto 3rem;
+            padding: 0 2rem;
+            animation: fadeInUp 0.9s ease-out 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--color-danger), #c62828);
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(211, 47, 47, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .alert-badge::before {
+            content: '⚠️';
+            font-size: 1.2rem;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--color-deep-green);
+            margin-bottom: 1.8rem;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+        }
+
+        h1 .highlight {
+            background: linear-gradient(135deg, var(--color-danger), var(--color-warning));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #555;
+            font-weight: 400;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            max-width: 800px;
+        }
+
+        .meta {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            font-size: 0.95rem;
+            color: #666;
+            padding: 1.5rem 0;
+            border-top: 2px solid var(--color-sage);
+            border-bottom: 2px solid var(--color-sage);
+        }
+
+        .author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-forest), var(--color-sage));
+            border: 3px solid var(--color-mint);
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            animation: fadeInUp 0.9s ease-out 0.4s backwards;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.4s ease;
+            border-top: 5px solid;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-card.air {
+            border-top-color: var(--color-warning);
+        }
+
+        .stat-card.soil {
+            border-top-color: var(--color-earth);
+        }
+
+        .stat-card.water {
+            border-top-color: var(--color-water);
+        }
+
+        .stat-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--color-deep-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #666;
+            font-weight: 600;
+        }
+
+        /* Featured Image */
+        .featured-section {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            animation: fadeInUp 0.9s ease-out 0.6s backwards;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .image-item {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            transition: transform 0.5s ease;
+        }
+
+        .image-item:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            padding: 2rem 1.5rem 1.5rem;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .image-item:hover .image-overlay {
+            transform: translateY(0);
+        }
+
+        .overlay-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .overlay-text {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Article Content */
+        article {
+            max-width: 800px;
+            margin: 5rem auto;
+            padding: 0 2rem;
+            animation: fadeInUp 0.9s ease-out 0.8s backwards;
+        }
+
+        .section-intro {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-intro h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--color-deep-green);
+            margin-bottom: 1rem;
+        }
+
+        .section-intro p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .pollution-section {
+            margin: 5rem 0;
+            padding: 3rem;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pollution-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--color-sage), var(--color-forest));
+        }
+
+        .pollution-section.air::before {
+            background: linear-gradient(to bottom, var(--color-warning), #f57c00);
+        }
+
+        .pollution-section.soil::before {
+            background: linear-gradient(to bottom, var(--color-earth), #5d4037);
+        }
+
+        .pollution-section.water::before {
+            background: linear-gradient(to bottom, var(--color-water), #0d47a1);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-icon {
+            font-size: 4rem;
+            line-height: 1;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--color-deep-green);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .observation-meta {
+            display: flex;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            padding: 1.2rem 1.5rem;
+            background: var(--color-cream);
+            border-radius: 12px;
+            border-left: 4px solid var(--color-sage);
+            font-size: 0.95rem;
+            color: #555;
+            flex-wrap: wrap;
+        }
+
+        .observation-meta.air {
+            border-left-color: var(--color-warning);
+        }
+
+        .observation-meta.soil {
+            border-left-color: var(--color-earth);
+        }
+
+        .observation-meta.water {
+            border-left-color: var(--color-water);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .meta-item strong {
+            color: var(--color-deep-green);
+            font-weight: 700;
+        }
+
+        .meta-icon {
+            font-size: 1.2rem;
+        }
+
+        article p {
+            font-size: 1.2rem;
+            margin-bottom: 1.8rem;
+            text-align: justify;
+            line-height: 1.9;
+        }
+
+        .dropcap::first-letter {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 5.5rem;
+            font-weight: 900;
+            line-height: 0.8;
+            float: left;
+            margin: 0.1em 0.15em 0 0;
+            color: var(--color-forest);
+        }
+
+        h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 2.5rem 0 1.5rem;
+            color: var(--color-forest);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        h3::before {
+            content: '';
+            width: 40px;
+            height: 4px;
+            background: var(--color-sage);
+            border-radius: 2px;
+        }
+
+        .causes-list, .impacts-list, .solutions-list {
+            margin: 2rem 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .causes-list li, .impacts-list li, .solutions-list li {
+            position: relative;
+            padding: 1.2rem 1.2rem 1.2rem 3.5rem;
+            margin-bottom: 1rem;
+            background: var(--color-cream);
+            border-radius: 12px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--color-sage);
+        }
+
+        .causes-list li:hover, .impacts-list li:hover, .solutions-list li:hover {
+            background: white;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .causes-list li::before {
+            content: '🔴';
+            position: absolute;
+            left: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .impacts-list li::before {
+            content: '⚡';
+            position: absolute;
+            left: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .solutions-list li::before {
+            content: '✅';
+            position: absolute;
+            left: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, rgba(211, 47, 47, 0.1), rgba(255, 152, 0, 0.1));
+            border: 2px solid var(--color-danger);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .warning-box::before {
+            content: '⚠️';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            background: white;
+            padding: 0 1rem;
+        }
+
+        .warning-box h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            color: var(--color-danger);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .warning-box p {
+            text-align: center;
+            color: #555;
+            margin-bottom: 0;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(82, 183, 136, 0.1), rgba(149, 213, 178, 0.1));
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            border-left: 6px solid var(--color-sage);
+        }
+
+        .info-box h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            color: var(--color-forest);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .info-box h4::before {
+            content: '💡';
+            font-size: 1.8rem;
+        }
+
+        .quote {
+            position: relative;
+            margin: 4rem 0;
+            padding: 3rem;
+            background: var(--color-deep-green);
+            color: white;
+            border-radius: 20px;
+            font-size: 1.5rem;
+            font-style: italic;
+            line-height: 1.7;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(26, 77, 46, 0.3);
+        }
+
+        .quote::before {
+            content: '"';
+            font-family: 'Montserrat', sans-serif;
+            font-size: 8rem;
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            color: var(--color-sage);
+            opacity: 0.3;
+            line-height: 1;
+        }
+
+        .quote-author {
+            display: block;
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            font-style: normal;
+            color: var(--color-mint);
+            font-weight: 600;
+        }
+
+        /* Call to Action */
+        .cta-section {
+            max-width: 1000px;
+            margin: 6rem auto;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--color-deep-green), var(--color-forest));
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(26, 77, 46, 0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .cta-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            color: var(--color-mint);
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 1.2rem 3rem;
+            border: none;
+            background: white;
+            color: var(--color-deep-green);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+            background: var(--color-mint);
+        }
+
+        .cta-btn.secondary {
+            background: transparent;
+            border: 3px solid white;
+            color: white;
+        }
+
+        .cta-btn.secondary:hover {
+            background: white;
+            color: var(--color-deep-green);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-deep-green);
+            color: var(--color-mint);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section h3::before {
+            display: none;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--color-mint);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--color-mint);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-logo::before {
+            content: '🌍';
+            font-size: 2rem;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(149, 213, 178, 0.3);
+            color: var(--color-sage);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .image-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            article p {
+                font-size: 1.1rem;
+            }
+
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">EKOSISTEMGAWAT</div>
+            <ul class="nav-links">
+                <li><a href="#beranda"></a></li>
+                <li><a href="#artikel"></a></li>
+                <li><a href="#aksi"></a></li>
+                <li><a href="#kontak"></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="alert-badge">Krisis Lingkungan</div>
+        <h1>Pencemaran <span class="highlight">Lingkungan</span></h1>
+        <p class="subtitle">Ancaman nyata yang mengintai kehidupan kita: pencemaran udara, tanah, dan air. Saatnya bertindak sebelum terlambat.</p>
+        
+        <div class="meta">
+            <div class="author">
+                <div class="author-avatar"></div>
+                <div>
+                    <strong>SYAURA RAMDANI</strong><br>
+                    <span style="font-size: 0.85rem;">Pelajar SMK</span>
+                </div>
+            </div>
+            <span>•</span>
+            <span>9 Februari 2026</span>
+            <span>•</span>
+            <span>12 menit baca</span>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-grid">
+        <div class="stat-card air">
+            <div class="stat-icon">💨</div>
+            <div class="stat-number">7 Juta</div>
+            <div class="stat-label">7 juta kematian per tahun akibat polusi udara</div>
+        </div>
+        <div class="stat-card soil">
+            <div class="stat-icon">🏭</div>
+            <div class="stat-number">70%</div>
+            <div class="stat-label">70% kontaminan tanah di area industri dan perkotaan adalah polutan organik dan logam berat</div>
+        </div>
+        <div class="stat-card water">
+            <div class="stat-icon">💧</div>
+            <div class="stat-number">80%</div>
+            <div class="stat-label">Sekitar 80% air limbah di seluruh dunia dibuang kembali ke lingkungan tanpa pengolahan yang memadai.</div>
+        </div>
+    </section>
+
+    <!-- Featured Images -->
+    <section class="featured-section">
+        <div class="image-grid">
+            <div class="image-item">
+                <img src="WhatsApp Image 2026-02-09 at 13.28.34.jpeg" alt="Pencemaran Udara">
+                <div class="image-overlay">
+                    <div class="overlay-title">Pencemaran Udara</div>
+                    <div class="overlay-text">Asap kendaraan mencemari atmosfer</div>
+                </div>
+            </div>
+            <div class="image-item">
+                <img src="pohon sawit.jpeg" alt="Pencemaran Tanah">
+                <div class="image-overlay">
+                    <div class="overlay-title">Pencemaran Tanah</div>
+                    <div class="overlay-text">pohon sawit merusak kualitas tanah</div>
+                </div>
+            </div>
+            <div class="image-item">
+                <img src="WhatsApp Image 2026-02-09 at 13.28.38.jpeg" alt="Pencemaran Air">
+                <div class="image-overlay">
+                    <div class="overlay-title">Pencemaran Air</div>
+                    <div class="overlay-text">Limbah rumah tangga mengkontaminasi sumber air</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Article Content -->
+    <article>
+        <div class="section-intro">
+            <h2>Krisis Lingkungan yang Mengancam</h2>
+            <p>Pencemaran lingkungan telah menjadi salah satu masalah paling serius yang dihadapi dunia modern. Mari kita telaah ketiga jenis pencemaran utama yang mengancam kehidupan kita.</p>
+            <div style="margin-top: 2rem; padding: 1rem; background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                <p style="font-size: 0.95rem; color: #666; margin: 0;">
+                    <strong style="color: var(--color-deep-green);">📝 Tanggal Penulisan Artikel:</strong> 9 Februari 2026
+                </p>
+            </div>
+        </div>
+
+        <!-- PENCEMARAN UDARA -->
+        <div class="pollution-section air">
+            <div class="section-header">
+                <div class="section-icon">💨</div>
+                <h2 class="section-title">Pencemaran Udara</h2>
+            </div>
+
+            <div class="observation-meta air">
+                <div class="meta-item">
+                    <span class="meta-icon">📍</span>
+                    <strong>Lokasi Pengamatan:</strong> Jalan Raya perbatasan, Cicurug-Bogor 
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">📅</span>
+                    <strong>Tanggal Pengamatan:</strong> 8 Februari 2026
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">🕐</span>
+                    <strong>Waktu:</strong> 12.30 WIB 
+                </div>
+            </div>
+
+            <p class="dropcap">Pencemaran udara adalah kontaminasi lingkungan dalam ruangan atau luar ruangan oleh berbagai bahan kimia, fisik, atau biologis yang mengubah karakteristik alami atmosfer. Setiap hari, kita menghirup sekitar 11.000 liter udara, dan kualitas udara yang kita hirup sangat menentukan kesehatan jangka panjang kita.</p>
+
+            <p>Kendaraan bermotor, industri manufaktur, pembangkit listrik, dan pembakaran biomassa menjadi sumber utama polusi udara di perkotaan. Partikel halus PM2.5 dan PM10, nitrogen dioksida, sulfur dioksida, karbon monoksida, serta ozon troposferik adalah beberapa polutan yang paling berbahaya bagi kesehatan manusia.</p>
+
+            <h3>Penyebab Utama Pencemaran Udara</h3>
+            <ul class="causes-list">
+                <li><strong>Emisi Kendaraan Bermotor:</strong> Jutaan kendaraan menghasilkan gas buang berbahaya seperti CO, NOx, dan hidrokarbon yang mencemari udara perkotaan</li>
+                <li><strong>Industri Manufaktur:</strong> Pabrik-pabrik melepaskan partikel debu, sulfur dioksida, dan berbagai zat kimia berbahaya ke atmosfer</li>
+                <li><strong>Pembakaran Bahan Bakar Fosil:</strong> Pembangkit listrik berbahan bakar batu bara menghasilkan emisi CO2 dan polutan lainnya dalam jumlah besar</li>
+                <li><strong>Kebakaran Hutan:</strong> Asap dari kebakaran hutan dan lahan mengandung PM2.5 yang sangat berbahaya untuk sistem pernapasan</li>
+                <li><strong>Aktivitas Pertanian:</strong> Penggunaan pestisida dan pupuk kimia melepaskan ammonia dan metana ke udara</li>
+            </ul>
+
+            <h3>Dampak terhadap Kesehatan dan Lingkungan</h3>
+            <ul class="impacts-list">
+                <li><strong>Penyakit Pernapasan:</strong> ISPA, asma, bronkitis kronis, dan kanker paru-paru meningkat signifikan di daerah dengan polusi tinggi</li>
+                <li><strong>Gangguan Kardiovaskular:</strong> Polusi udara meningkatkan risiko serangan jantung, stroke, dan hipertensi</li>
+                <li><strong>Gangguan Tumbuh Kembang Anak:</strong> Anak-anak yang terpapar polusi udara mengalami gangguan perkembangan paru-paru dan kognitif</li>
+                <li><strong>Pemanasan Global:</strong> Gas rumah kaca dari polusi udara mempercepat perubahan iklim dan pemanasan global</li>
+                <li><strong>Kerusakan Ekosistem:</strong> Hujan asam merusak vegetasi, tanah, dan kehidupan akuatik</li>
+            </ul>
+
+            <div class="warning-box">
+                <h4>Fakta Mengejutkan</h4>
+                <p>Menurut WHO, 9 dari 10 orang di dunia menghirup udara tercemar setiap hari. Polusi udara menyebabkan 7 juta kematian prematur per tahun secara global.</p>
+            </div>
+
+            <h3>Solusi dan Upaya Penanggulangan</h3>
+            <ul class="solutions-list">
+                <li><strong>Transisi ke Energi Bersih:</strong> Beralih dari bahan bakar fosil ke energi terbarukan seperti solar, angin, dan hidroelektrik</li>
+                <li><strong>Transportasi Ramah Lingkungan:</strong> Menggunakan kendaraan listrik, transportasi umum, dan mendorong budaya bersepeda</li>
+                <li><strong>Teknologi Industri Hijau:</strong> Menerapkan teknologi pengurangan emisi dan filter udara di pabrik-pabrik</li>
+                <li><strong>Penghijauan Kota:</strong> Menanam lebih banyak pohon di perkotaan untuk menyerap polutan dan menghasilkan oksigen</li>
+                <li><strong>Regulasi Ketat:</strong> Pemerintah perlu menetapkan standar emisi yang ketat dan sanksi tegas bagi pelanggar</li>
+            </ul>
+
+            <div class="info-box">
+                <h4>Langkah Praktis yang Bisa Anda Lakukan</h4>
+                <p>Kurangi penggunaan kendaraan pribadi, hindari membakar sampah, gunakan produk ramah lingkungan, dan dukung kebijakan pemerintah untuk udara bersih. Setiap tindakan kecil memberikan dampak besar untuk masa depan.</p>
+            </div>
+        </div>
+
+        <!-- PENCEMARAN TANAH -->
+        <div class="pollution-section soil">
+            <div class="section-header">
+                <div class="section-icon">🏭</div>
+                <h2 class="section-title">Pencemaran Tanah</h2>
+            </div>
+
+            <div class="observation-meta soil">
+                <div class="meta-item">
+                    <span class="meta-icon">📍</span>
+                    <strong>Lokasi Pengamatan:</strong> Perkebunan Kelapa Sawit, Jawa Barat
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">📅</span>
+                    <strong>Tanggal Pengamatan:</strong> 9 Februari 2026
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">🕐</span>
+                    <strong>Waktu:</strong> 12.00 WIB
+                </div>
+            </div>
+
+            <p class="dropcap">Pencemaran tanah terjadi ketika bahan kimia berbahaya, limbah industri, atau sampah masuk dan mengubah komposisi alami tanah. Tanah adalah fondasi kehidupan di darat—tempat tumbuhnya tanaman pangan, habitat bagi miliaran organisme, dan penyaring air tanah yang kita konsumsi.</p>
+
+            <p>Setiap tahun, jutaan ton limbah berbahaya dibuang ke tanah tanpa pengolahan yang memadai. Logam berat seperti timbal, merkuri, dan kadmium, serta pestisida dan herbisida, merembes ke dalam tanah dan mengkontaminasi rantai makanan. Dampaknya tidak hanya dirasakan hari ini, tetapi akan berlanjut hingga generasi mendatang.</p>
+
+            <h3>Penyebab Utama Pencemaran Tanah</h3>
+            <ul class="causes-list">
+                <li><strong>Limbah Industri:</strong> Pabrik-pabrik membuang limbah berbahaya mengandung logam berat, bahan kimia beracun, dan minyak ke tanah</li>
+                <li><strong>Penggunaan Pestisida Berlebihan:</strong> Pertanian intensif menggunakan pestisida dan herbisida yang meracuni mikroorganisme tanah</li>
+                <li><strong>Sampah Plastik:</strong> Plastik tidak terurai dan menumpuk di tanah, melepaskan mikroplastik yang berbahaya</li>
+                <li><strong>Limbah Elektronik:</strong> E-waste mengandung logam berat dan zat beracun yang mencemari tanah ketika dibuang sembarangan</li>
+                <li><strong>Tumpahan Minyak:</strong> Kebocoran pipa minyak dan kecelakaan industri mencemari tanah dalam skala luas</li>
+                <li><strong>Pertambangan:</strong> Kegiatan pertambangan meninggalkan limbah tailing yang mencemari tanah dan air tanah</li>
+            </ul>
+
+            <h3>Dampak terhadap Kehidupan</h3>
+            <ul class="impacts-list">
+                <li><strong>Keracunan Makanan:</strong> Tanaman menyerap logam berat dari tanah tercemar, masuk ke rantai makanan manusia</li>
+                <li><strong>Penurunan Kesuburan Tanah:</strong> Mikroorganisme tanah mati, mengurangi kemampuan tanah mendukung pertanian</li>
+                <li><strong>Kontaminasi Air Tanah:</strong> Polutan merembes ke lapisan akuifer, mencemari sumber air minum</li>
+                <li><strong>Gangguan Ekosistem:</strong> Flora dan fauna kehilangan habitat akibat tanah yang tidak lagi dapat menopang kehidupan</li>
+                <li><strong>Penyakit Kronis:</strong> Paparan jangka panjang terhadap tanah tercemar menyebabkan kanker, gangguan neurologis, dan cacat lahir</li>
+            </ul>
+
+            <div class="warning-box">
+                <h4>Ancaman Tersembunyi</h4>
+                <p>Diperkirakan 1 dari 4 kematian anak di bawah 5 tahun di dunia terkait dengan pencemaran lingkungan, termasuk tanah tercemar yang menjadi tempat bermain mereka.</p>
+            </div>
+
+            <h3>Solusi dan Upaya Pemulihan</h3>
+            <ul class="solutions-list">
+                <li><strong>Remediasi Tanah:</strong> Menggunakan teknologi bioremediasi dan fitoremediasi untuk membersihkan tanah tercemar</li>
+                <li><strong>Pengelolaan Limbah Terpadu:</strong> Membangun fasilitas pengolahan limbah B3 yang memadai dan sistem pemilahan sampah</li>
+                <li><strong>Pertanian Organik:</strong> Beralih ke metode pertanian berkelanjutan tanpa pestisida sintetis</li>
+                <li><strong>Daur Ulang:</strong> Meningkatkan program daur ulang plastik, elektronik, dan material berbahaya lainnya</li>
+                <li><strong>Edukasi Masyarakat:</strong> Meningkatkan kesadaran tentang pembuangan limbah yang benar dan bahaya pencemaran tanah</li>
+                <li><strong>Penegakan Hukum:</strong> Menerapkan sanksi berat bagi perusahaan yang membuang limbah sembarangan</li>
+            </ul>
+
+            <div class="info-box">
+                <h4>Aksi Nyata Dimulai dari Rumah</h4>
+                <p>Mulailah dengan memilah sampah organik dan anorganik, kurangi penggunaan plastik sekali pakai, buat kompos dari sampah organik, dan gunakan produk pembersih ramah lingkungan. Tanah yang sehat adalah investasi untuk masa depan.</p>
+            </div>
+        </div>
+
+        <!-- PENCEMARAN AIR -->
+        <div class="pollution-section water">
+            <div class="section-header">
+                <div class="section-icon">💧</div>
+                <h2 class="section-title">Pencemaran Air</h2>
+            </div>
+
+            <div class="observation-meta water">
+                <div class="meta-item">
+                    <span class="meta-icon">📍</span>
+                    <strong>Lokasi Pengamatan:</strong> Sungai Pamuruyan, Cibadak
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">📅</span>
+                    <strong>Tanggal Pengamatan:</strong> 9 Februari 2026
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">🕐</span>
+                    <strong>Waktu:</strong> 11.00 WIB
+                </div>
+            </div>
+
+            <p class="dropcap">Air adalah sumber kehidupan. Tanpa air bersih, tidak ada kehidupan yang dapat bertahan. Namun hari ini, sungai-sungai kita berubah menjadi selokan raksasa, laut kita menjadi tempat pembuangan sampah, dan air tanah kita tercemar oleh limbah industri dan domestik. Pencemaran air telah mencapai titik kritis yang mengancam ketersediaan air bersih untuk generasi mendatang.</p>
+
+            <p>Setiap hari, 2 juta ton limbah manusia dibuang ke badan air tanpa pengolahan yang memadai. Industri tekstil, kimia, farmasi, dan pertanian menjadi kontributor utama pencemaran air. Mikroplastik ditemukan di hampir semua badan air di dunia, bahkan di lautan terdalam dan es Antartika.</p>
+
+            <h3>Penyebab Utama Pencemaran Air</h3>
+            <ul class="causes-list">
+                <li><strong>Limbah Industri:</strong> Pabrik membuang limbah cair mengandung logam berat, bahan kimia beracun, dan pewarna ke sungai</li>
+                <li><strong>Limbah Domestik:</strong> Air limbah rumah tangga mengandung deterjen, sabun, dan bakteri patogen yang mencemari perairan</li>
+                <li><strong>Pertanian Intensif:</strong> Pupuk dan pestisida mengalir ke sungai dan danau, menyebabkan eutrofikasi dan pertumbuhan alga berbahaya</li>
+                <li><strong>Sampah Plastik:</strong> Jutaan ton plastik berakhir di laut setiap tahun, membunuh kehidupan laut dan masuk rantai makanan</li>
+                <li><strong>Tumpahan Minyak:</strong> Kecelakaan kapal tanker dan pengeboran lepas pantai mencemari laut dalam skala masif</li>
+                <li><strong>Limbah Tambang:</strong> Tailing tambang mengandung merkuri dan sianida yang sangat beracun bagi ekosistem air</li>
+            </ul>
+
+            <h3>Dampak Mematikan pada Kehidupan</h3>
+            <ul class="impacts-list">
+                <li><strong>Krisis Air Bersih:</strong> Lebih dari 2 miliar orang tidak memiliki akses ke air minum yang aman</li>
+                <li><strong>Penyakit Menular:</strong> Air tercemar menyebarkan kolera, diare, hepatitis A, tifus, dan penyakit waterborne lainnya</li>
+                <li><strong>Kematian Massal Ikan:</strong> Eutrofikasi dan limbah beracun membunuh jutaan ikan dan organisme air</li>
+                <li><strong>Kerusakan Ekosistem Laut:</strong> Terumbu karang mati, populasi ikan menurun drastis, dan rantai makanan laut terputus</li>
+                <li><strong>Bioakumulasi Racun:</strong> Logam berat dan polutan organik terakumulasi dalam ikan, masuk tubuh manusia melalui konsumsi seafood</li>
+                <li><strong>Dampak Ekonomi:</strong> Industri perikanan runtuh, pariwisata pantai menurun, biaya pengolahan air meningkat drastis</li>
+            </ul>
+
+            <div class="warning-box">
+                <h4>Statistik Mengkhawatirkan</h4>
+                <p>80% air limbah global dibuang ke lingkungan tanpa pengolahan. Setiap tahun, lebih banyak orang meninggal akibat air tercemar daripada akibat semua bentuk kekerasan, termasuk perang.</p>
+            </div>
+
+            <h3>Solusi Komprehensif</h3>
+            <ul class="solutions-list">
+                <li><strong>Instalasi Pengolahan Air Limbah:</strong> Membangun IPAL di setiap industri dan pemukiman untuk mengolah limbah sebelum dibuang</li>
+                <li><strong>Teknologi Filtrasi Modern:</strong> Menggunakan sistem reverse osmosis, biofilter, dan teknologi membran untuk membersihkan air</li>
+                <li><strong>Manajemen DAS Terpadu:</strong> Mengelola Daerah Aliran Sungai secara holistik dengan melibatkan semua pemangku kepentingan</li>
+                <li><strong>Pengurangan Penggunaan Plastik:</strong> Melarang plastik sekali pakai dan mengembangkan alternatif biodegradable</li>
+                <li><strong>Pemantauan Kualitas Air:</strong> Sistem monitoring real-time untuk mendeteksi pencemaran sedini mungkin</li>
+                <li><strong>Restorasi Ekosistem:</strong> Rehabilitasi mangrove, rawa, dan wetlands yang berfungsi sebagai filter alami</li>
+                <li><strong>Penegakan Hukum Tegas:</strong> Sanksi berat bagi pelaku pencemaran air dan reward untuk perusahaan yang mengelola limbah dengan baik</li>
+            </ul>
+
+            <div class="info-box">
+                <h4>Kontribusi Individu yang Berarti</h4>
+                <p>Hemat air, jangan buang sampah ke sungai atau laut, gunakan produk pembersih ramah lingkungan, kurangi konsumsi plastik, dan dukung produk dari perusahaan yang bertanggung jawab terhadap lingkungan. Air bersih adalah hak semua makhluk hidup.</p>
+            </div>
+        </div>
+
+        <!-- Kesimpulan -->
+        <div class="quote">
+            "Kita tidak mewarisi bumi dari nenek moyang kita, kita meminjamnya dari anak cucu kita. Sudah saatnya kita mengembalikannya dalam kondisi yang lebih baik."
+            <span class="quote-author">— Pepatah Suku Indian Amerika</span>
+        </div>
+
+        <p style="font-size: 1.3rem; margin-top: 3rem; text-align: center; color: var(--color-forest); font-weight: 600;">
+            Pencemaran lingkungan bukan hanya masalah ekologi, tetapi krisis kemanusiaan yang memerlukan tindakan segera dari setiap individu, komunitas, dan pemerintah. Masa depan planet kita dan generasi mendatang bergantung pada keputusan yang kita buat hari ini.
+        </p>
+    </article>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <h2>Saatnya Bertindak!</h2>
+        <p>Setiap tindakan kecil membuat perbedaan besar. Mari bersama-sama menyelamatkan planet kita untuk generasi mendatang.</p>
+        <div class="cta-buttons">
+            <button class="cta-btn" onclick="alert('Bergabung dengan komunitas peduli lingkungan!')">Bergabung dengan Kami</button>
+            <button class="cta-btn secondary" onclick="alert('Pelajari lebih lanjut tentang aksi nyata')">Pelajari Lebih Lanjut</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <div class="footer-logo">EKOSISTEMGAWAT</div>
+                    <p style="margin-top: 1rem;">Bersama membangun masa depan yang lebih hijau dan berkelanjutan untuk semua.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3></h3>
+                    <ul class="footer-links">
+                        <li><a href="#beranda"></a></li>
+                        <li><a href="#artikel"></a></li>
+                        <li><a href="#tentang"></a></li>
+                        <li><a href="#kontak"></a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Topik</h3>
+                    <ul class="footer-links">
+                        <li><a href="#udara">Pencemaran Udara</a></li>
+                        <li><a href="#tanah">Pencemaran Tanah</a></li>
+                        <li><a href="#air">Pencemaran Air</a></li>
+                        <li><a href="#solusi">Solusi Hijau</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Hubungi Kami</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:info@ecoplanet.id">info@ECOGAWAT.id</a></li>
+                        <li><a href="tel:+62215551234">+62 21 555 1234</a></li>
+                        <li>Jawa barat, Indonesia</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                © 2026 ECOGAWAT. Bersama untuk Bumi yang Lebih Baik. Seluruh hak cipta dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer untuk animasi
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const fadeElements = document.querySelectorAll('.pollution-section, .stat-card');
+        
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            fadeObserver.observe(el);
+        });
+
+        // Counter animation untuk stats
+        const animateCounter = (element, target) => {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target.toLocaleString('id-ID');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString('id-ID');
+                }
+            }, 30);
+        };
+
+        const statObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+                    const numberElement = entry.target.querySelector('.stat-number');
+                    const targetValue = parseInt(numberElement.textContent.replace(/[^0-9]/g, ''));
+                    animateCounter(numberElement, targetValue);
+                    entry.target.classList.add('counted');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-card').forEach(card => {
+            statObserver.observe(card);
+        });
+
+        // Parallax effect untuk background
+        let lastScrollY = window.pageYOffset;
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.pageYOffset;
+            const background = document.querySelector('body::before');
+            if (background) {
+                document.body.style.setProperty('--scroll', currentScrollY + 'px');
+            }
+            lastScrollY = currentScrollY;
+        });
+    </script>
+</body>
+</html>
